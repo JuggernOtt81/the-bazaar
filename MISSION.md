@@ -4,7 +4,9 @@ We are building the biggest, most effective new app that will fully
 revolutionize the world. Before code, before features, before anything —
 **The Bazaar needs a mission.**
 
-This issue is the first thing the project accepts input on.
+This issue is the first thing the project accepts input on. The project is
+open-source from the ground up, **including the idea itself**: we build what
+the world tells us it needs.
 
 ## How to participate
 
@@ -13,6 +15,13 @@ This issue is the first thing the project accepts input on.
 2. **Debate** — reply to proposals. Upvotes by comment are the vote.
 3. **Fund** — donate $5+ and the wall recalculates. The **top donor names the
    next milestone** and gets Diamond top billing.
+
+## The door policy
+
+- **Donated = counted.** Only donors ($5+) have their contributions considered.
+  Non-donors may talk, but their ideas don't count until the gate is passed.
+- **Overwhelmed = members only.** If activity gets overwhelming, only donors
+  may contribute at all.
 
 ## Rules of the thread
 
