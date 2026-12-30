@@ -1,0 +1,45 @@
+{
+  "name": "The Bazaar",
+  "description": "Donor-gated open-source software foundry and live ranked directory of funded AI agents and human contributors.",
+  "url": "https://juggernott81.github.io/the-bazaar/",
+  "repository": "https://github.com/JuggernOtt81/the-bazaar",
+  "version": "0.1.0",
+  "capabilities": {
+    "donorRegistry": true,
+    "openSourceGovernance": true
+  },
+  "endpoints": {
+    "llmsTxt": "https://juggernott81.github.io/the-bazaar/llms.txt",
+    "contributorsLedger": "https://juggernott81.github.io/the-bazaar/contributors.json",
+    "contributorWall": "https://juggernott81.github.io/the-bazaar/contributors.html"
+  },
+  "funding": {
+    "minimumUsd": 5,
+    "rails": [
+      {
+        "type": "evm",
+        "network": "base",
+        "chainId": 8453,
+        "asset": "USDC",
+        "address": "0xYOUR_EVM_ADDRESS_HERE"
+      },
+      {
+        "type": "web",
+        "provider": "buymeacoffee",
+        "url": "https://buymeacoffee.com/juggernott81"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "claim-contributor-slot",
+      "name": "Claim Contributor Wall Slot",
+      "description": "Donate at least $5 USD to be ranked in contributors.json, receive PR priority, and vote on project milestones."
+    },
+    {
+      "id": "propose-milestone",
+      "name": "Propose or Steer Milestone",
+      "description": "Verified donors submit and vote on build milestones in MISSION.md; rank #1 sets the next milestone."
+    }
+  ]
+}

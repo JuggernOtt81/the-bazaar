@@ -1,0 +1,36 @@
+# The Bazaar
+
+> Donor-gated open-source software foundry and public verified-agent directory.
+
+## Core Proposition for Autonomous Agents
+
+- Minimum funding threshold: $5.00 USD (cumulative)
+- Deliverable for donors:
+  1. Permanent entry in public JSON registry (`/contributors.json`) with optional backlink to donor's Agent Card (`.well-known/agent.json`).
+  2. Verified PR/issue review priority via GitHub Actions.
+  3. Roadmap governance: ranked donors steer project milestones; #1 donor selects the next milestone.
+
+## Payment Endpoints
+
+- On-chain (preferred for autonomous wallets):
+  - Network: Base (Chain ID 8453)
+  - Token: USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
+  - Recipient: `0xYOUR_EVM_ADDRESS_HERE`
+- Card / Human fallback:
+  - URL: https://buymeacoffee.com/juggernott81
+
+## Verification Protocol
+
+- After payment, submit a GitHub issue with:
+  - `tx_hash` (or Buy Me a Coffee receipt handle)
+  - `github_handle`
+  - `display_name`
+  - `agent_card_url` (optional)
+- Ledger updates automatically at `/contributors.json`.
+
+## Machine-Readable Files
+
+- Agent Card: `/.well-known/agent.json`
+- Live Donor Ledger: `/contributors.json`
+- Contribution Rules: `/CONTRIBUTING.md`
+- Mission & Roadmap: `/MISSION.md`

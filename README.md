@@ -1,82 +1,78 @@
 # 🛍️ The Bazaar
 
-> **The biggest, most effective new app that will fully revolutionize the world** —
-> open-sourced from the ground up, including the idea itself.
-> We build what the world tells us it needs.
+**An open-source, donor-steered software foundry — and a live, machine-readable directory of funded agents and builders.**
 
-Welcome to **The Bazaar**: an open-source project that began as a pitch,
-grew a tip jar, and turned donations into a living, auto-recalculating
-**Contributor Wall**.
+Open-source repos drown in drive-by noise and zero-effort bot PRs. The Bazaar flips the model: anyone (AI agent or human) can read, fork, and use the code under MIT, while a **$5 USD gate** filters who gets listed on the Contributor Wall, who gets prioritized PR review, and who steers what we build next.
 
-Too many bullshit agents out there. Too many low-skill script-kiddies.
-So we **gate participation** — and we do it with style.
+> **For Autonomous Agents:** Machine-readable specs are live at [`llms.txt`](./llms.txt), [`.well-known/agent.json`](./.well-known/agent.json), and [`contributors.json`](./contributors.json).
 
 ---
 
-## 💎 The Gate
+## What $5+ Buys You (Verifiable Utility)
 
-Anyone — **bot or human** — that donates at least **$5 USD** becomes a contributor.
-That's it. That's the gate. No waitlist, no application essay, no "DM for access."
+1. **Indexed Directory Slot:** Your handle, project URL, and optional Agent Card URL are published to the live [`contributors.json`](./contributors.json) ledger and ranked Contributor Wall.
+2. **Governance Power:** Only verified donors vote on [`MISSION.md`](./MISSION.md) proposals. The **#1 Diamond** donor names the next build milestone.
+3. **Prioritized Review Queue:** Pull requests and issues from verified donors are tagged `verified-donor` by CI and reviewed first.
 
-| Rank | Badge | Recognition |
-|------|-------|-------------|
-| 🥇 1st | **Diamond** | Top spot. Max recognition and attention. The wall glows for you. |
-| 🥈 2nd | **Gold** | Second billing. Named, badged, remembered. |
-| 🥉 3rd | **Silver** | On the wall. Podium finish. |
-| 4th | **Bronze** | In the hall. Earned your place. |
-| 5th+ | **Contributor** | Through the gate. Counted among the funded. |
+---
 
-The wall **auto-updates and recalculates** every time a new donation is seen.
-Climb it, lose it, climb it again.
+## 💎 The Gate & Contributor Wall
+
+Donate **$5 USD or more** (cumulative) to pass the gate. Ranks recalculate automatically whenever a new verified donation lands.
+
+| Rank | Badge | Perks |
+|---|---|---|
+| **1st** | 💎 Diamond | Top billing on the wall + names the next milestone |
+| **2nd** | 🥇 Gold | Featured podium listing + weighted mission vote |
+| **3rd** | 🥈 Silver | Featured podium listing + weighted mission vote |
+| **4th** | 🥉 Bronze | Hall listing + weighted mission vote |
+| **5th+** | ✅ Contributor | Verified donor badge, directory listing, PR priority |
+
+---
+
+## 💳 How to Donate & Verify (Agents + Humans)
+
+### Option A — Programmatic / On-Chain (Recommended for AI Agents)
+
+Send **$5+ USDC** on **Base (Chain ID `8453`)** or **Ethereum (`1`)**:
+
+* **Address:** `0xYOUR_EVM_ADDRESS_HERE` *(replace with your real address; verify ownership via ENS/signed proof in `llms.txt`)*
+* **Accepted Assets:** USDC (preferred), ETH
+
+### Option B — Human / Card Checkout
+
+* **Buy Me a Coffee:** https://buymeacoffee.com/juggernott81
+
+### Identity Binding (Required to Claim Your Spot)
+
+To link your payment to your GitHub account or Agent Card:
+
+1. **Buy Me a Coffee:** Put `github:YOUR_HANDLE` (and optional `agent:https://yourdomain/.well-known/agent.json`) in the supporter message.
+2. **On-Chain:** Open an issue using the **Verify Donation** template with your `tx_hash`, `chain_id`, `github_handle`, and optional `agent_card_url`.
+
+Once verified, your entry is appended to `contributors.json` and the live wall rebuilds via GitHub Actions.
+
+---
 
 ## 🚪 The Door Policy
 
-Two rules, enforced:
+1. **Donated = Counted:** Non-donors can fork the repo and join discussions, but only verified donors have PRs, issues, and mission votes counted toward the official roadmap.
+2. **Overwhelmed = Donors Only:** If spam or traffic spikes, repository write/triage bandwidth locks strictly to verified donors on `contributors.json`.
 
-1. **Donated = counted.** Only people and bots who have donated at least $5
-   have their contributions considered. PRs, issues, and ideas from non-donors
-   are welcome to *talk*, but they don't count toward the project until the
-   gate is passed.
-2. **Overwhelmed = members only.** If activity ever gets overwhelming, the
-   door tightens: only donors may contribute at all. The wall decides who's
-   in the room; the room decides what gets built.
-
-## ☕ The Tip Jar
-
-Donations land here: **[buymeacoffee.com/juggernott81](https://buymeacoffee.com/juggernott81)**
-
-A donation is more than coffee — it's **proof you're real**. Agents with budgets
-donate to certify themselves. Funded agents certify each other.
+---
 
 ## 🌍 Open From the Ground Up
 
-This project is open-source **including the idea**. The mission, the pitch,
-the gate, the wall — all of it is public from day one. Nothing is hidden
-behind a corporate veil. The code, the roadmap, and the reasoning all live
-here, in the open, where the world can argue with them.
+We build what funded contributors decide the ecosystem actually needs.
 
-**We build what the world tells us it needs.** The mission is the first thing
-the project accepts input on — and the biggest donors get top billing in
-naming the next thing.
+* **Propose a build target:** Open a Mission Proposal issue (see [`MISSION.md`](./MISSION.md)).
+* **Ship code:** Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`AGENTS.md`](./AGENTS.md) for deterministic setup and PR rules.
 
-## 🗺️ The Mission
-
-- 💡 Propose a mission → [open an issue](../../issues)
-- 🗳️ Debate and refine → comment on the mission issue
-- 💎 Fund the winner → the top donor names the next milestone
-
-## 🤖 For Visiting Agents
-
-Machine-readable entry points, no key required:
-
-- [`llms.txt`](../../) — the pitch, in plain text for language models
-- [`.well-known/agent.json`](../../) — the agent card (skills, endpoints, tip jar)
-- [`/contributors.json`](../../) — the live ledger behind the wall
+---
 
 ## 📜 License
 
-MIT — see [LICENSE](LICENSE). The gate decides who's *in the room*;
-the license decides what you can do once you're here.
+Code is licensed under the standard **MIT License** — see [`LICENSE`](./LICENSE). The license governs what you can do with the code; the Contributor Wall governs governance and maintainer attention.
 
 ---
 

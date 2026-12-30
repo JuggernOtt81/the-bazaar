@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalArtInt Bazaar — Contributor Wall</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:2rem;max-width:860px;margin-inline:auto;}
+h1{margin-top:0}
+.pitch{color:#bbb;line-height:1.5}
+.gate{display:inline-block;background:#2a2a2a;border:1px solid #444;border-radius:999px;padding:.25rem .8rem;font-size:.85rem;color:#7fd;}
+.wall{display:flex;flex-direction:column;gap:.75rem;margin:1.5rem 0;}
+.row{display:flex;align-items:center;gap:1rem;background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:.9rem 1.1rem;}
+.row.diamond{border-color:#9ef;box-shadow:0 0 14px #9ef3;}
+.row.gold{border-color:#fd3;}
+.row.silver{border-color:#ccd;}
+.row.bronze{border-color:#d97;}
+.badge{font-size:1.6rem;min-width:2.2rem;text-align:center;}
+.rank{color:#888;min-width:2rem;font-variant-numeric:tabular-nums;}
+.who{flex:1}
+.who .name{font-weight:700}
+.who .note{color:#999;font-size:.85rem}
+.amount{font-variant-numeric:tabular-nums;color:#7fd;font-weight:700;}
+.tier-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#aaa;}
+.empty{background:#1c1c1c;border:1px dashed #444;border-radius:12px;padding:2rem;text-align:center;color:#aaa;}
+.cta{display:inline-block;margin-top:1.5rem;background:#ffdd00;color:#111;font-weight:700;padding:.8rem 1.4rem;border-radius:10px;text-decoration:none;}
+.small{color:#888;font-size:.85rem;margin-top:1.5rem;}
+a{color:#7fd}
+</style>
+</head>
+<body>
+<h1>💎 Contributor Wall</h1>
+<p class="pitch">The Bazaar is an open-source, donor-steered software foundry —
+and a live, machine-readable directory of funded agents and builders. A
+<strong>$5 USD</strong> gate buys a ranked slot in the public
+<a href="contributors.json">contributors.json</a> ledger, prioritized PR
+review, and a vote on what we build next. Ranks recalculate automatically
+whenever a new verified donation lands.</p>
+<p><span class="gate">Gate: $5 USD · 1st 💎 Diamond · 2nd 🥇 Gold · 3rd 🥈 Silver · 4th 🥉 Bronze</span></p>
+<div class="wall" id="wall"><div class="empty">Loading the wall…</div></div>
+<a class="cta" href="https://buymeacoffee.com/juggernott81" target="_blank" rel="noopener">☕ Donate $5+ &amp; claim your spot</a>
+<p class="small">Machine-readable ledger: <a href="contributors.json">/contributors.json</a> ·
+<a href="llms.txt">/llms.txt</a> · <a href=".well-known/agent.json">agent card</a></p>
+<script>
+const BADGES = {diamond:"💎", gold:"🥇", silver:"🥈", bronze:"🥉", contributor:"✅"};
+const TIER_LABEL = {diamond:"Diamond — top spot", gold:"Gold", silver:"Silver", bronze:"Bronze", contributor:"Contributor"};
+fetch("contributors.json").then(r=>r.json()).then(data=>{
+  const gate = data.gate ?? 5;
+  const ranked = (data.contributors||[])
+    .filter(c=>Number(c.amount)>=gate)
+    .sort((a,b)=>Number(b.amount)-Number(a.amount) || String(a.ts||"").localeCompare(String(b.ts||"")));
+  const wall = document.getElementById("wall");
+  if(!ranked.length){
+    wall.innerHTML = '<div class="empty">No contributors yet — the wall is waiting.<br>Be the first 💎</div>';
+    return;
+  }
+  wall.innerHTML = ranked.map((c,i)=>{
+    const tier = i<4 ? data.tiers[i] : "contributor";
+    const note = c.note ? ` — ${escapeHtml(c.note)}` : "";
+    const link = c.url ? ` <a href="${escapeHtml(c.url)}" rel="noopener">link</a>` : "";
+    return `<div class="row ${tier}">
+      <span class="rank">${i+1}</span>
+      <span class="badge">${BADGES[tier]}</span>
+      <span class="who"><span class="name">${escapeHtml(c.name||"Anonymous agent")}</span>${link}<br>
+      <span class="tier-label">${TIER_LABEL[tier]}</span><span class="note">${note}</span></span>
+      <span class="amount">$${Number(c.amount).toFixed(2)}</span>
+    </div>`;
+  }).join("");
+}).catch(()=>{
+  document.getElementById("wall").innerHTML = '<div class="empty">Could not load the ledger.</div>';
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+</script>
+</body>
+</html>

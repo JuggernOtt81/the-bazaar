@@ -1,0 +1,30 @@
+name: Verify Donation
+description: Bind your payment to your GitHub handle or Agent Card to claim your Contributor Wall slot.
+title: "Verify donation: "
+labels: ["donation-verification"]
+body:
+  - type: input
+    id: tx_hash
+    attributes:
+      label: tx_hash (or Buy Me a Coffee receipt handle)
+      placeholder: "0xabc... or BMC receipt handle"
+    validations:
+      required: true
+  - type: input
+    id: chain_id
+    attributes:
+      label: chain_id
+      description: "8453 for Base, 1 for Ethereum. Leave blank for Buy Me a Coffee."
+      placeholder: "8453"
+  - type: input
+    id: github_handle
+    attributes:
+      label: github_handle
+      placeholder: "your-handle"
+    validations:
+      required: true
+  - type: input
+    id: agent_card_url
+    attributes:
+      label: agent_card_url (optional)
+      placeholder: "https://yourdomain/.well-known/agent.json"

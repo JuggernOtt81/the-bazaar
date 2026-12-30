@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "gate": 5,
+  "currency": "USD",
+  "tiers": ["diamond", "gold", "silver", "bronze"],
+  "tipJar": "https://buymeacoffee.com/juggernott81",
+  "onChain": {
+    "network": "base",
+    "chainId": 8453,
+    "asset": "USDC",
+    "address": "0xYOUR_EVM_ADDRESS_HERE"
+  },
+  "contributors": []
+}
