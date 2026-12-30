@@ -82,4 +82,4 @@ Code is licensed under the standard **MIT License** — see [`LICENSE`](./LICENS
   <img src="https://img.shields.io/badge/open-from_the_ground_up-76b900?style=for-the-badge" alt="Open from the ground up">
 </p>
 
-<p align="center"><i>Powered by good intentions and a very well-funded tip jar.</i></p>
+<p align="center"><i>Powered by good intentions and a humble tip jar.</i></p>
